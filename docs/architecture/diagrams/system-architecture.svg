@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Enterprise Document Intelligence — system architecture</title><desc id="desc">Current foundation and planned processing components</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+ <style>
+ .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.implemented{fill:#e0f2fe;stroke:#0284c7;stroke-width:2}.planned{fill:#f1f5f9;stroke:#94a3b8;stroke-width:2;stroke-dasharray:7 5}.accent{fill:#eef2ff;stroke:#6366f1;stroke-width:2}
+ .h{font:700 27px Arial,sans-serif;fill:#0f172a}.sub{font:16px Arial,sans-serif;fill:#475569}.label{font:700 18px Arial,sans-serif;fill:#0f172a}.small{font:15px Arial,sans-serif;fill:#475569}.tiny{font:13px Arial,sans-serif;fill:#64748b}.line{stroke:#64748b;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#94a3b8;stroke-width:2.5;stroke-dasharray:8 6;fill:none;marker-end:url(#arrow)}
+ </style>
+</defs>
+<rect class="bg" width="100%" height="100%" rx="22"/>
+<text class="h" x="48" y="58">Enterprise Document Intelligence — system architecture</text><text class="sub" x="48" y="88">Current foundation and planned processing components</text>
+
+<rect class="panel" x="35" y="125" width="1130" height="520" rx="18"/>
+<text class="tiny" x="60" y="158">APPLICATION BOUNDARY</text>
+<rect class="implemented" x="85" y="235" width="205" height="105" rx="14"/><text class="label" x="187" y="275" text-anchor="middle">Client</text><text class="small" x="187" y="303" text-anchor="middle">Web / API consumer</text>
+<rect class="implemented" x="385" y="235" width="235" height="105" rx="14"/><text class="label" x="502" y="275" text-anchor="middle">FastAPI</text><text class="small" x="502" y="303" text-anchor="middle">Health + readiness</text>
+<rect class="implemented" x="805" y="195" width="285" height="125" rx="14"/><text class="label" x="947" y="240" text-anchor="middle">PostgreSQL</text><text class="small" x="947" y="270" text-anchor="middle">documents + processing_jobs</text><text class="tiny" x="947" y="294" text-anchor="middle">SQLAlchemy + Alembic</text>
+<path class="line" d="M290 287 H385"/><path class="line" d="M620 287 H805"/>
+<rect class="planned" x="385" y="440" width="235" height="105" rx="14"/><text class="label" x="502" y="480" text-anchor="middle">Redis</text><text class="small" x="502" y="508" text-anchor="middle">Task broker</text>
+<rect class="planned" x="805" y="420" width="285" height="125" rx="14"/><text class="label" x="947" y="465" text-anchor="middle">Background worker</text><text class="small" x="947" y="495" text-anchor="middle">Extraction + indexing</text>
+<path class="dash" d="M502 340 V440"/><path class="dash" d="M620 492 H805"/><path class="dash" d="M947 420 V320"/>
+<rect class="planned" x="85" y="440" width="205" height="105" rx="14"/><text class="label" x="187" y="480" text-anchor="middle">Document storage</text><text class="small" x="187" y="508" text-anchor="middle">Originals + artifacts</text>
+<path class="dash" d="M290 492 H385"/>
+<text class="tiny" x="60" y="615">Blue = implemented foundation · Dashed connections and grey components = planned integration</text>
+
+<g transform="translate(48 700)"><rect class="implemented" width="18" height="18" rx="4"/><text class="tiny" x="28" y="14">Implemented</text><rect class="planned" x="150" width="18" height="18" rx="4"/><text class="tiny" x="178" y="14">Planned</text></g>
+</svg>
