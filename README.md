@@ -34,21 +34,16 @@ These are product goals, not a claim that all capabilities are currently availab
 
 ## Architecture
 
-The initial design is a modular monolith with a separately executed background worker. This keeps application boundaries clear without introducing distributed-system complexity prematurely.
+The platform starts as a modular monolith with a separately executed background worker. The current API and PostgreSQL foundation are implemented; ingestion and RAG processing remain planned.
 
-```mermaid
-flowchart LR
-    Client[Client] --> API[FastAPI API]
-    API --> DB[(PostgreSQL)]
-    API -. planned task enqueue .-> Redis[(Redis)]
-    Redis -. planned task consumption .-> Worker[Background Worker]
-    Worker -. planned metadata updates .-> DB
-    Worker -. planned file access .-> Storage[Document Storage]
-```
+![System architecture](docs/architecture/diagrams/system-architecture.svg)
 
-The API, PostgreSQL configuration, database models, and initial migration are implemented. The worker, document storage integration, and processing pipeline are planned.
+The diagrams below show the intended processing paths, not completed runtime features.
 
-See [Architecture Overview](docs/architecture/overview.md) for component responsibilities, current data model, and target ingestion/query flows.
+- [Document ingestion flow](docs/architecture/diagrams/document-ingestion.svg)
+- [RAG query flow](docs/architecture/diagrams/rag-query-flow.svg)
+
+See [Architecture Overview](docs/architecture/overview.md) for component responsibilities, current data model, and design constraints.
 
 ## Technology
 
